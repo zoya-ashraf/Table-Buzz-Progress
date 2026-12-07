@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TableBuzz</title>
+</head>
+<body>
+<h1 id="title">Connecting...</h1>
+<p id="message"></p>
+
+<script>
+    const table = new URLSearchParams(location.search).get("table");
+    document.getElementById("title").textContent = "Table " + table;
+
+    const socket = new WebSocket("ws://" + location.host + "/ws/table/" + table);
+
+    socket.onmessage = (event) => {
+        document.getElementById("message").textContent = event.data;
+    };
+</script>
+</body>
+</html>
